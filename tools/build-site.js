@@ -43,6 +43,9 @@ const residents = h => `${h.capacity} residents`;
 const homeUrl = (base, h) => `${base}homes/${h.slug}/`;
 const homeImg = (base, h, i) => h.photos[i] ? `${base}assets/homes/${h.slug}/${h.photos[i][0]}` : null;
 const homeVideo = (base, h) => h.video ? `${base}assets/homes/${h.slug}/${h.video}` : null;
+const ratesFor = h => h.rates || (D.network.rates && D.network.rates[h.city]) || [];
+const rateSummary = h => { const r = ratesFor(h); if (!r.length) return ''; if (r.length === 1) return r[0].amount + ' per week'; return r[0].amount + ' to ' + r[r.length - 1].amount + ' per week'; };
+const rateSub = h => { const r = ratesFor(h); return r.length === 1 ? r[0].room : r.map((x, i) => { const w = x.room.replace(' room', ''); return i ? w.toLowerCase() : w; }).join(' or ') + ' room'; };
 const total = D.homes.length;
 
 /* ---------- shared chrome ---------- */
@@ -149,7 +152,7 @@ function homeCard(base, h) {
   <div class="media">${media}<span class="learn">LEARN MORE<span>→</span></span></div>
   <div class="eyebrow-sm">${t(servesLabel(h).toUpperCase() + ' · ' + h.city.toUpperCase())}</div>
   <div class="name">${t(h.name)}</div>
-  <div class="meta">${t(residents(h))}</div>
+  <div class="meta">${t(residents(h))}${rateSummary(h) ? ' · ' + esc(rateSummary(h)) : ''}</div>
   ${h.applications === 'soon' ? `<div class="status-soon">Accepting applications soon</div>` : ''}
   <div class="near">${t(nearLine(h))}</div>
 </a>`;
@@ -331,6 +334,7 @@ ${gallery(base, H)}
   <div><div class="k">Serves</div><div class="v">${t(servesLabel(h) === 'Women' ? plain(h.serves) === 'Women' ? 'Women in recovery' : h.serves + ' in recovery' : h.serves + ' in recovery')}</div><div class="sub">Adults 18 and over</div></div>
   <div><div class="k">Home type</div><div class="v">Structured sober living</div><div class="sub">Monitored residence</div></div>
   <div><div class="k">Capacity</div><div class="v">${t(residents(h))}</div><div class="sub">Shared and single rooms</div></div>
+  ${ratesFor(h).length ? `<div><div class="k">Rent</div><div class="v">${esc(rateSummary(h))}</div><div class="sub">${esc(rateSub(h))}</div></div>` : ''}
 </div></section>
 
 <section class="wrap section"><div class="two-col">
@@ -361,6 +365,14 @@ ${D.SHOW_FOUNDERS ? `<section id="founders" class="section"><div class="wrap fou
     <div class="nearby">${H.nearby.map(n => `<div><span>${t(n[0])}</span><span>${t(n[1])}</span></div>`).join('')}</div>
   </div>
 </div></section>
+
+${ratesFor(h).length ? `<section id="cost" class="wrap section"><div class="two-col" data-reveal>
+  <div>
+    <div class="eyebrow">What it costs</div>
+    <div class="rates">${ratesFor(h).map(r => `<div class="rate"><div class="room">${esc(r.room)}</div><div class="price"><span class="amt">${esc(r.amount)}</span><span class="per">per week</span></div></div>`).join('')}</div>
+  </div>
+  <div><h2 class="h-display">Simple weekly rent.</h2><p class="lede" style="max-width:460px">${t(H.rentBody)}</p></div>
+</div></section>` : ''}
 
 <section id="questions" class="wrap section"><div class="two-col faq-wrap">
   <h2 class="h-display" data-reveal>Good to know.</h2>

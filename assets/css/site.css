@@ -330,3 +330,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:-.02em
 .apply-soon .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--peach)}
 .apply-soon a{font-family:var(--serif);font-size:24px;color:var(--on-dark)}
 .apply-soon a:hover{color:var(--peach)}
+
+/* Rates (2026-11-08) */
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 36px;margin-top:22px}
+.rate .room{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.rate .price{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.rate .amt{font-family:var(--serif);font-weight:300;font-size:clamp(52px,5.2vw,76px);line-height:.9;letter-spacing:-.03em}
+.rate .per{font-size:15px;color:var(--muted)}
