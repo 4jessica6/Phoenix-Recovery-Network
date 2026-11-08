@@ -70,7 +70,8 @@ const network = {
   applyTitle: 'Apply now.',
   applyLede: 'Applications go straight to our team and are kept confidential. Family members and referring professionals are welcome to call or email us directly.',
   bedsTitle: 'Openings across the network, updated automatically.',
-  // Weekly rent by city, published 2026-11-08 at Darrell's request. A home can override with its own `rates` array.
+  // Weekly fees by city, published 2026-11-08 at Darrell's request. A home can override with its own `rates` array.
+  // Wording: say "fee", never "rent" or "program fee" (Jessica, 2026-11-08) until we know which term the client uses.
   rates: {
     Anderson: [{ room: 'All room types', amount: '$150' }],
     Indianapolis: [{ room: 'Shared room', amount: '$175' }, { room: 'Single room', amount: '$200' }]
@@ -117,7 +118,7 @@ const homeDefaults = {
     { q: 'How fast can I move in?', a: 'When a bed is open, most people go from first call to move-in within a few days of screening and a tour.' }
   ],
   applyLede: 'Applications go straight to our team and are kept confidential. Family members and referring professionals are welcome to call on someone’s behalf.',
-  rentBody: 'Residents pay rent directly, and we don’t bill insurance. Rent covers your furnished room, utilities and Wi-Fi. Ask us about move-in costs and payment timing.',
+  feesBody: 'Residents pay weekly, and we don’t bill insurance. Your fee covers a furnished room, utilities and Wi-Fi. Ask us about move-in costs and payment timing.',
   // (founders content lives in network.founders)
 };
 

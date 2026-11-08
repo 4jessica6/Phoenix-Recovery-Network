@@ -334,7 +334,7 @@ ${gallery(base, H)}
   <div><div class="k">Serves</div><div class="v">${t(servesLabel(h) === 'Women' ? plain(h.serves) === 'Women' ? 'Women in recovery' : h.serves + ' in recovery' : h.serves + ' in recovery')}</div><div class="sub">Adults 18 and over</div></div>
   <div><div class="k">Home type</div><div class="v">Structured sober living</div><div class="sub">Monitored residence</div></div>
   <div><div class="k">Capacity</div><div class="v">${t(residents(h))}</div><div class="sub">Shared and single rooms</div></div>
-  ${ratesFor(h).length ? `<div><div class="k">Rent</div><div class="v">${esc(rateSummary(h))}</div><div class="sub">${esc(rateSub(h))}</div></div>` : ''}
+  ${ratesFor(h).length ? `<div><div class="k">Weekly fee</div><div class="v">${esc(rateSummary(h))}</div><div class="sub">${esc(rateSub(h))}</div></div>` : ''}
 </div></section>
 
 <section class="wrap section"><div class="two-col">
@@ -371,7 +371,7 @@ ${ratesFor(h).length ? `<section id="cost" class="wrap section"><div class="two-
     <div class="eyebrow">What it costs</div>
     <div class="rates">${ratesFor(h).map(r => `<div class="rate"><div class="room">${esc(r.room)}</div><div class="price"><span class="amt">${esc(r.amount)}</span><span class="per">per week</span></div></div>`).join('')}</div>
   </div>
-  <div><h2 class="h-display">Simple weekly rent.</h2><p class="lede" style="max-width:460px">${t(H.rentBody)}</p></div>
+  <div><h2 class="h-display">Simple weekly fees.</h2><p class="lede" style="max-width:460px">${t(H.feesBody)}</p></div>
 </div></section>` : ''}
 
 <section id="questions" class="wrap section"><div class="two-col faq-wrap">
