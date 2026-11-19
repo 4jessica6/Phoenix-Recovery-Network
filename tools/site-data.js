@@ -9,7 +9,7 @@ const EMAIL = 'info@phoenixrecoverynetwork.com';
 const APPLY_URL = 'https://www.sobrietyhub.app/dashboard/forms/public/36b0f645-35b6-43c3-9c63-622fb5df62e3';
 const BEDS_EMBED = 'https://www.sobrietyhub.app/embed/13862/occupancy';
 const SHOW_BEDS = false;      // Network-wide Sobriety Hub occupancy widget on the homepage. Per-house widgets are switched on with showBeds: true on each home below.
-const SHOW_FOUNDERS = false;  // "Our founders" REMOVED at the client's request 2026-11-03 (text kept below, unpublished; photos deleted from assets/img).
+const SHOW_FOUNDERS = true;   // "Our founders" back on since 2026-11-19 at Darrell's request (was removed 2026-11-03, also at his request).
 
 const network = {
   title: 'Phoenix Recovery Network | Sober Living Homes in Indiana',
