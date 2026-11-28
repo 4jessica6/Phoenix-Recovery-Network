@@ -77,9 +77,7 @@ const network = {
     Indianapolis: [{ room: 'Shared room', amount: '$175' }, { room: 'Single room', amount: '$200' }]
   },
   // Notes shown under a city heading in the Our Homes section (homepage and all-homes page). Delete a line to remove it.
-  cityNotes: {
-    Indianapolis: 'Applications are being accepted for Cornelius and Rookwood Houses only. No applications are being accepted for the Julian House at this time.'
-  },
+  cityNotes: {},   // per-city note under the Our Homes heading, e.g. Indianapolis: '…'. The 2026-10-26 Indianapolis note was deleted 2026-11-28 at Darrell's request.
   // Founders story exactly as sent by the client on 2026-10-22 (word for word at Jessica's request). Photos: assets/img/founder-*.jpg, shown in color.
   founders: {
     headline: 'Meet the Visionaries Behind Phoenix Recovery Network',
@@ -98,7 +96,7 @@ const network = {
   }
 };
 
-// Shared across every house page. {name} and {people} are filled in per home ("men" / "women").
+// Shared across every house page. {name} and {people} are filled in per home ("men" / "women" / "couples").
 const homeDefaults = {
   lede: 'A calm, well-kept home close to meetings, work and transit, with house leadership and {people} who show up for each other.',
   insideTitle: 'Move in with a bag. The rest is here.',
@@ -125,28 +123,27 @@ const homeDefaults = {
 // One entry per home, in display order. `photos` are [file, caption] pairs under preview/assets/homes/<slug>/;
 // the first is the front of the house. `nearby` distances are the client's estimates from the design handoff.
 const homes = [
-  { slug: 'julian-house', name: 'Julian House', city: 'Indianapolis', serves: 'Men', capacity: 13, bedsHouseId: '17258',
-    applications: 'soon',   // 2026-10-26: not accepting applications until the purchase closes; remove this line to reopen
+  { slug: 'julian-house', name: 'Julian House', city: 'Indianapolis', serves: 'Men', capacity: 14, bedsHouseId: '17258',
     area: 'A quiet residential street in Irvington, on Indianapolis’ east side.',
     nearby: [['AA meeting', '5 min walk'], ['NA meeting', '5 min drive'], ['Bus stop (IndyGo)', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min walk'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room with sectional seating'], ['bath.jpg', 'Bathroom with walk-in shower'], ['laundry.jpg', 'Laundry room with washer and dryer'], ['deck.jpg', 'Backyard with deck and garden bed']],
     video: 'walkthrough.mp4' },
-  { slug: 'cornelius-house', name: 'Cornelius House', city: 'Indianapolis', serves: 'Men', capacity: 7, bedsHouseId: '17259',
+  { slug: 'cornelius-house', name: 'Cornelius House', city: 'Indianapolis', serves: 'Men', capacity: 8, bedsHouseId: '17259',
     area: 'A quiet residential street in Mapleton, on Indianapolis’ north side.',
     nearby: [['AA meeting', '5 min drive'], ['NA meeting', '5 min drive'], ['Bus stop (IndyGo)', '15 min walk'], ['Grocery store', '10 min drive'], ['Public library', '5 min drive'], ['Park', '15 min walk']],
     photos: [['front.jpg', 'Front of the house'], ['hall.jpg', 'Front room and staircase'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['laundry.jpg', 'Laundry and wash room']],
     video: 'walkthrough.mp4' },
-  { slug: 'rookwood-house', name: 'Rookwood House', city: 'Indianapolis', serves: 'Men', capacity: 9, bedsHouseId: '17260',
+  { slug: 'rookwood-house', name: 'Rookwood House', city: 'Indianapolis', serves: 'Men', capacity: 11, bedsHouseId: '17260',
     area: 'A quiet residential street in Mapleton, on Indianapolis’ north side.',
     nearby: [['AA meeting', '5 min drive'], ['NA meeting', '5 min drive'], ['Bus stop (IndyGo)', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk']],
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['hall.jpg', 'Upstairs hallway'], ['bath.jpg', 'Bathroom'], ['laundry.jpg', 'Laundry room']],
     video: 'walkthrough.mp4' },
-  { slug: 'central-house', name: 'Central House', city: 'Anderson', serves: 'Men', capacity: 10, bedsHouseId: '17221', showBeds: true,
+  { slug: 'central-house', name: 'Central House', city: 'Anderson', serves: 'Men', capacity: 11, bedsHouseId: '17221', showBeds: true,
     area: 'A quiet residential street on Anderson’s near east side, close to downtown.',
     nearby: [['AA meeting', '10 min walk'], ['NA meeting', '10 min walk'], ['Bus stop', '5 min walk'], ['Grocery store', '5 min drive'], ['Public library', '10 min walk'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['hall.jpg', 'Entry hall and staircase'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen and pantry']],
     video: 'walkthrough.mp4' },
-  { slug: 'central-house-ii', name: 'Central House II', city: 'Anderson', serves: 'Men', capacity: 8, bedsHouseId: '17253', showBeds: true,
+  { slug: 'central-house-ii', name: 'Central House II', city: 'Anderson', serves: 'Men', capacity: 9, bedsHouseId: '17253', showBeds: true,
     area: 'A quiet residential street on Anderson’s south side.',
     nearby: [['AA meeting', '10 min drive'], ['NA meeting', '5 min drive'], ['Bus stop', '10 min drive'], ['Grocery store', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '10 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['backyard.jpg', 'Back yard']],
@@ -157,10 +154,17 @@ const homes = [
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['kitchen-2.jpg', 'Kitchen, sink and pantry'], ['dining.jpg', 'Dining room']],
     video: 'walkthrough.mp4' },
   // 9th Street House: purchase pending (2026-10-21). Photos + reel kept in Downloads…walkthrough-videos921-w-9th; add back here when the client confirms.
-  { slug: '7th-street-house', name: '7th Street House', city: 'Anderson', serves: 'Men', capacity: 6, bedsHouseId: '17256', showBeds: true,
+  { slug: '7th-street-house', name: '7th Street House', city: 'Anderson', serves: 'Men', capacity: 7, bedsHouseId: '17256', showBeds: true,
     area: 'A quiet residential street on Anderson’s west side, close to downtown.',
     nearby: [['AA meeting', '15 min walk'], ['NA meeting', '5 min walk'], ['Bus stop', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['backyard.jpg', 'Back of the house and patio']],
+    video: 'walkthrough.mp4' },
+  // Added 2026-11-28 (Darrell): couples home, 4 residents total, 1921 W 9th St. No Sobriety Hub house exists for it yet, so no bed widget
+  // (add bedsHouseId + showBeds: true once it does). Neighborhood details are copied from 7th Street House nearby until Darrell confirms them.
+  { slug: '9th-street-house', name: '9th Street House', city: 'Anderson', serves: 'Couples', capacity: 4,
+    area: 'A quiet residential street on Anderson’s west side.',
+    nearby: [['AA meeting', '15 min walk'], ['NA meeting', '5 min walk'], ['Bus stop', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
+    photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['living.jpg', 'Living room'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen sink and window']],
     video: 'walkthrough.mp4' }
 ];
 

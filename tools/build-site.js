@@ -24,15 +24,16 @@ const word = n => WORDS[n] || String(n);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 /* ---------- derived data ---------- */
-const people = h => (plain(h.serves).toLowerCase() === 'women' ? 'women' : 'men');
-const servesLabel = h => plain(h.serves).toLowerCase() === 'women' ? 'Women' : 'Men';
+const people = h => { const v = plain(h.serves).toLowerCase(); return v === 'women' ? 'women' : v === 'couples' ? 'couples' : 'men'; };  // men / women / couples
+const servesLabel = h => cap(people(h));
 const cities = [...new Set(D.homes.map(h => h.city))];
 const byCity = c => D.homes.filter(h => h.city === c);
 const cityCounts = c => {
-  const hs = byCity(c), m = hs.filter(h => people(h) === 'men').length, w = hs.length - m;
+  const hs = byCity(c), m = hs.filter(h => people(h) === 'men').length, w = hs.filter(h => people(h) === 'women').length, cp = hs.filter(h => people(h) === 'couples').length;
   const parts = [];
   if (m) parts.push(`${m} men’s home${m === 1 ? '' : 's'}`);
   if (w) parts.push(`${w} women’s home${w === 1 ? '' : 's'}`);
+  if (cp) parts.push(`${cp} couples home${cp === 1 ? '' : 's'}`);
   return parts.join(' · ');
 };
 const nearLine = h => {
