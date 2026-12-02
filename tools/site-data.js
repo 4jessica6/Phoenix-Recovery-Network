@@ -160,10 +160,14 @@ const homes = [
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['backyard.jpg', 'Back of the house and patio']],
     video: 'walkthrough.mp4' },
   // Added 2026-11-28 (Darrell): couples home, 4 residents total, 1921 W 9th St. No Sobriety Hub house exists for it yet, so no bed widget
-  // (add bedsHouseId + showBeds: true once it does). Neighborhood details are copied from 7th Street House nearby until Darrell confirms them.
+  // (add bedsHouseId + showBeds: true once it does). Front photo = Darrell's Google Street View capture (green lawn), 2026-12-01.
+  // Nearby distances verified 2026-12-01 (US Census geocoder + OSRM routing + OpenStreetMap): NA at Exodus House 1410 W 14th St 1.3 km;
+  // AA at 927 W 5th St 1.6 km (F.R.O.G. Recovery 332 W 11th St 2.1 km); Needler's Fresh Market 2810 Nichol Ave 1.7 km; Anderson Public Library 2.6 km;
+  // Riley Park ~0.6 km; Community Hospital 3.6 km / Ascension St. Vincent 3.9 km. Bus left off: CATS Route 5 (Jackson Park/Belmont) serves the
+  // west side (timepoints 5th & Jackson, Nichol & Raible) but the nearest stop to the house could not be confirmed — ask Darrell or CATS 765-646-5747.
   { slug: '9th-street-house', name: '9th Street House', city: 'Anderson', serves: 'Couples', capacity: 4,
-    area: 'A quiet residential street on Anderson’s west side.',
-    nearby: [['AA meeting', '15 min walk'], ['NA meeting', '5 min walk'], ['Bus stop', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
+    area: 'A quiet residential street on Anderson’s west side, a few blocks south of West 8th Street.',
+    nearby: [['AA meeting', '20 min walk'], ['NA meeting', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '10 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['living.jpg', 'Living room'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen sink and window']],
     video: 'walkthrough.mp4' }
 ];
