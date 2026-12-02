@@ -137,6 +137,9 @@ const applyFrame = (title) => `<div class="apply-card">
 function gallery(base, h) {
   const tiles = [];
   const front = homeImg(base, h, 0), video = homeVideo(base, h);
+  // Exterior-only home (newly bought, interiors still to come): one wide tile and no "photo coming soon" boxes (Jessica, 2026-12-02).
+  if (!video && h.photos.length === 0) return '';
+  if (!video && h.photos.length === 1) return `<section class="gallery" aria-label="Photos"><div class="grid solo"><div class="tile solo"><img src="${front}" alt="${esc(h.photos[0][1])}, ${esc(h.name)}"></div></div></section>`;
   if (video) tiles.push(`<div class="tile big"><video muted loop playsinline preload="none" poster="${front || ''}" data-src="${video}" aria-label="Walkthrough of ${esc(h.name)}"></video><span class="tag">Walkthrough</span></div>`);
   else if (front) tiles.push(`<div class="tile big"><img src="${front}" alt="${esc(h.photos[0][1])}, ${esc(h.name)}"></div>`);
   else tiles.push(emptyTile('Front of the house · photo coming soon', 'tile big'));

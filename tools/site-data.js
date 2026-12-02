@@ -171,8 +171,9 @@ const homes = [
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['living.jpg', 'Living room'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen sink and window']],
     video: 'walkthrough.mp4' },
   // Added 2026-12-02 (Darrell): men's home, 10 residents total, 815 E 6th St (46012), east side near Anderson University. Front photo =
-  // Darrell's Google Street View capture (2026-12-02, cropped above a parked SUV; Google mark kept). No interior photos yet — the generator shows
-  // "photo coming soon" tiles for those; with no walkthrough video the house page uses the front photo as its dimmed hero background. No Sobriety Hub house exists for it yet
+  // Darrell's own phone photo "6th street preferred view.jpg" (sent 2026-12-02 "to use for now"; trimmed at the left edge, resized to 1600px).
+  // His earlier Google Street View capture (parked SUV in front) is the fallback in PicturesThe Phoenix Recovery Network. No interior photos yet — with a single photo and no video
+  // the generator shows one wide gallery tile and no "photo coming soon" boxes (hidden at Jessica's request), and uses the front photo as the dimmed hero background. No Sobriety Hub house exists for it yet
   // (IDs 17261–17300 probed 2026-12-02): add bedsHouseId + showBeds: true once it does.
   // Nearby verified 2026-12-02 (US Census geocoder + OSRM routing + OpenStreetMap + CATS route book): CATS Route 4 (Eastside/Mounds Mall) stops at
   // 8th & College and University & College, 0.3–0.4 km; Athletic Park 0.44 km / Edgewater Park 0.52 km; AA at House of Hope-Madison County 902 High St 0.76 km
