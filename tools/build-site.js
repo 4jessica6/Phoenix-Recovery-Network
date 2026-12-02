@@ -319,7 +319,7 @@ function homePage(h) {
   const front = homeImg(base, H, 0), video = homeVideo(base, H);
   const body = `
 <section class="hero dark house"><div class="glow"></div>
-  ${video ? `<video class="hero-bg" muted loop playsinline preload="none" poster="${front || ''}" data-src="${video}" data-desktop-only aria-hidden="true"></video><div class="hero-shade"></div>` : ''}
+  ${video ? `<video class="hero-bg" muted loop playsinline preload="none" poster="${front || ''}" data-src="${video}" data-desktop-only aria-hidden="true"></video><div class="hero-shade"></div>` : front ? `<img class="hero-bg" src="${front}" alt="" aria-hidden="true"><div class="hero-shade"></div>` : ''}
   <div class="inner">
   ${mark(base)}
   <div class="eyebrow light">${t(`Sober living for ${servesLabel(h).toLowerCase()} · ${h.city}, Indiana`)}</div>
