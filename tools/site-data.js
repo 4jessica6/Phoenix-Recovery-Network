@@ -169,7 +169,20 @@ const homes = [
     area: 'A quiet residential street on Anderson’s west side, a few blocks south of West 8th Street.',
     nearby: [['AA meeting', '20 min walk'], ['NA meeting', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '10 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['living.jpg', 'Living room'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen sink and window']],
-    video: 'walkthrough.mp4' }
+    video: 'walkthrough.mp4' },
+  // Added 2026-12-02 (Darrell): men's home, 10 residents total, 815 E 6th St (46012), east side near Anderson University. No photos yet
+  // (Darrell has no interior pictures; no public listing was found either) — the generator shows "photo coming soon" tiles and a card placeholder
+  // until a front photo arrives (drop it in assets/homes/6th-street-house/front.jpg and list it below). No Sobriety Hub house exists for it yet
+  // (IDs 17261–17300 probed 2026-12-02): add bedsHouseId + showBeds: true once it does.
+  // Nearby verified 2026-12-02 (US Census geocoder + OSRM routing + OpenStreetMap + CATS route book): CATS Route 4 (Eastside/Mounds Mall) stops at
+  // 8th & College and University & College, 0.3–0.4 km; Athletic Park 0.44 km / Edgewater Park 0.52 km; AA at House of Hope-Madison County 902 High St 0.76 km
+  // (5th Chapter House 1408 Main St 1.66 km); NA at 415 Main St 1.09 km / CJC 123 E 10th St 1.23 km (Anderson Public Library 1.43 km);
+  // Anderson Public Library 1.43 km; supermarket at 806 S Scatterfield Rd 1.63 km (OSM: Harvest Market; BBB: Kroger — name unconfirmed; Pay Less 1845 S Scatterfield 2.7 km);
+  // Ascension St. Vincent Anderson 2.9 km / Community Hospital 4.0 km. Anderson University (Reardon Auditorium) is 0.46 km.
+  { slug: '6th-street-house', name: '6th Street House', city: 'Anderson', serves: 'Men', capacity: 10,
+    area: 'A residential street on Anderson’s east side, a few blocks from Anderson University, with a city bus stop around the corner and downtown within walking distance.',
+    nearby: [['AA meeting', '10 min walk'], ['NA meeting', '15 min walk'], ['Bus stop', '5 min walk'], ['Grocery store', '5 min drive'], ['Public library', '20 min walk'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
+    photos: [] }
 ];
 
 module.exports = { PHONE, PHONE_TEL, EMAIL, APPLY_URL, BEDS_EMBED, SHOW_BEDS, SHOW_FOUNDERS, network, homeDefaults, homes };
