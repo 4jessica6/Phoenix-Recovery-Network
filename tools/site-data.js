@@ -161,13 +161,12 @@ const homes = [
     nearby: [['AA meeting', '15 min walk'], ['NA meeting', '5 min walk'], ['Bus stop', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['backyard.jpg', 'Back of the house and patio']],
     video: 'walkthrough.mp4' },
-  // Added 2026-11-28 (Darrell): couples home, 4 residents total, 1921 W 9th St. No Sobriety Hub house exists for it yet, so no bed widget
-  // (add bedsHouseId + showBeds: true once it does). Front photo = Darrell's Google Street View capture (green lawn), 2026-12-01.
+  // Added 2026-11-28 (Darrell): couples home, 4 residents total, 1921 W 9th St. Sobriety Hub house 17404 (found 2026-12-07; bed widget on like the other Anderson homes). Front photo = Darrell's Google Street View capture (green lawn), 2026-12-01.
   // Nearby distances verified 2026-12-01 (US Census geocoder + OSRM routing + OpenStreetMap): NA at Exodus House 1410 W 14th St 1.3 km;
   // AA at 927 W 5th St 1.6 km (F.R.O.G. Recovery 332 W 11th St 2.1 km); Needler's Fresh Market 2810 Nichol Ave 1.7 km; Anderson Public Library 2.6 km;
   // Riley Park ~0.6 km; Community Hospital 3.6 km / Ascension St. Vincent 3.9 km. Bus left off: CATS Route 5 (Jackson Park/Belmont) serves the
   // west side (timepoints 5th & Jackson, Nichol & Raible) but the nearest stop to the house could not be confirmed — ask Darrell or CATS 765-646-5747.
-  { slug: '9th-street-house', name: '9th Street House', city: 'Anderson', serves: 'Couples', capacity: 4,
+  { slug: '9th-street-house', name: '9th Street House', city: 'Anderson', serves: 'Couples', capacity: 4, bedsHouseId: '17404', showBeds: true,
     area: 'A quiet residential street on Anderson’s west side, a few blocks south of West 8th Street.',
     nearby: [['AA meeting', '20 min walk'], ['NA meeting', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '10 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['living.jpg', 'Living room'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen sink and window']],
@@ -175,14 +174,14 @@ const homes = [
   // Added 2026-12-02 (Darrell): men's home, 10 residents total, 815 E 6th St (46012), east side near Anderson University. Front photo =
   // Darrell's own phone photo "6th street preferred view.jpg" (sent 2026-12-02 "to use for now"; trimmed at the left edge, resized to 1600px).
   // His earlier Google Street View capture (parked SUV in front) is the fallback in PicturesThe Phoenix Recovery Network. No interior photos yet — with a single photo and no video
-  // the generator shows one wide gallery tile and no "photo coming soon" boxes (hidden at Jessica's request), and uses the front photo as the dimmed hero background. No Sobriety Hub house exists for it yet
-  // (IDs 17261–17300 probed 2026-12-02): add bedsHouseId + showBeds: true once it does.
+  // the generator shows one wide gallery tile and no "photo coming soon" boxes (hidden at Jessica's request), and uses the front photo as the dimmed hero background. Sobriety Hub house 17409 (found 2026-12-07; bed widget on).
+  // NOTE: Sobriety Hub lists its capacity as 8 while Darrell's email said 10 residents — flagged 2026-12-07; the widget shows only beds available, not capacity.
   // Nearby verified 2026-12-02 (US Census geocoder + OSRM routing + OpenStreetMap + CATS route book): CATS Route 4 (Eastside/Mounds Mall) stops at
   // 8th & College and University & College, 0.3–0.4 km; Athletic Park 0.44 km / Edgewater Park 0.52 km; AA at House of Hope-Madison County 902 High St 0.76 km
   // (5th Chapter House 1408 Main St 1.66 km); NA at 415 Main St 1.09 km / CJC 123 E 10th St 1.23 km (Anderson Public Library 1.43 km);
   // Anderson Public Library 1.43 km; supermarket at 806 S Scatterfield Rd 1.63 km (OSM: Harvest Market; BBB: Kroger — name unconfirmed; Pay Less 1845 S Scatterfield 2.7 km);
   // Ascension St. Vincent Anderson 2.9 km / Community Hospital 4.0 km. Anderson University (Reardon Auditorium) is 0.46 km.
-  { slug: '6th-street-house', name: '6th Street House', city: 'Anderson', serves: 'Men', capacity: 10,
+  { slug: '6th-street-house', name: '6th Street House', city: 'Anderson', serves: 'Men', capacity: 10, bedsHouseId: '17409', showBeds: true,
     area: 'A residential street on Anderson’s east side, a few blocks from Anderson University, with a city bus stop around the corner and downtown within walking distance.',
     nearby: [['AA meeting', '10 min walk'], ['NA meeting', '15 min walk'], ['Bus stop', '5 min walk'], ['Grocery store', '5 min drive'], ['Public library', '20 min walk'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house']] }
