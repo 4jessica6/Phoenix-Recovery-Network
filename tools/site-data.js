@@ -133,6 +133,8 @@ const homes = [
     nearby: [['AA meeting', '5 min drive'], ['NA meeting', '5 min drive'], ['Bus stop (IndyGo)', '15 min walk'], ['Grocery store', '10 min drive'], ['Public library', '5 min drive'], ['Park', '15 min walk']],
     photos: [['front.jpg', 'Front of the house'], ['hall.jpg', 'Front room and staircase'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['laundry.jpg', 'Laundry and wash room']],
     video: 'walkthrough.mp4' },
+  // front.jpg = Darrell's cleaned-up exterior (sent 2026-12-07; the autumn original is in PicturesThe Phoenix Recovery Network as "Rockwood exterior.jpg"'s predecessor in git history).
+  // The walkthrough's opening clip was generated from the autumn photo and still shows it when the video plays.
   { slug: 'rookwood-house', name: 'Rookwood House', city: 'Indianapolis', serves: 'Men', capacity: 11, bedsHouseId: '17260',
     area: 'A quiet residential street in Mapleton, on Indianapolis’ north side.',
     nearby: [['AA meeting', '5 min drive'], ['NA meeting', '5 min drive'], ['Bus stop (IndyGo)', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk']],
