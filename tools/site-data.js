@@ -9,7 +9,7 @@ const EMAIL = 'info@phoenixrecoverynetwork.com';
 const APPLY_URL = 'https://www.sobrietyhub.app/dashboard/forms/public/36b0f645-35b6-43c3-9c63-622fb5df62e3';
 const BEDS_EMBED = 'https://www.sobrietyhub.app/embed/13862/occupancy';
 const SHOW_BEDS = false;      // Network-wide Sobriety Hub occupancy widget on the homepage. Per-house widgets are switched on with showBeds: true on each home below.
-const SHOW_FOUNDERS = false;  // "Our founders" OFF again since 2026-12-19 at Darrell's request (on 2026-10-22, off 2026-11-03, back 2026-11-19, off 2026-12-19 — all his calls). Text stays in network.founders; the portraits are in git history (commit 69d4519) — restore with git checkout 69d4519 -- assets/img/founder-chad.jpg assets/img/founder-darrell.jpg
+const SHOW_FOUNDERS = true;   // "Our founders" BACK ON since 2026-12-19 (same day Darrell had it taken down; he called to restore it). History: on 2026-10-22, off 2026-11-03, back 2026-11-19, off and back 2026-12-19 — toggle only when he asks. Portraits live in assets/img (also in git history at 69d4519).
 
 const network = {
   title: 'Phoenix Recovery Network | Sober Living Homes in Indiana',
