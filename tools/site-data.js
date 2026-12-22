@@ -8,7 +8,7 @@ const PHONE_TEL = '+13172963622';
 const EMAIL = 'info@phoenixrecoverynetwork.com';
 const APPLY_URL = 'https://www.sobrietyhub.app/dashboard/forms/public/36b0f645-35b6-43c3-9c63-622fb5df62e3';
 const BEDS_EMBED = 'https://www.sobrietyhub.app/embed/13862/occupancy';
-const SHOW_BEDS = false;      // Network-wide Sobriety Hub occupancy widget on the homepage. Per-house widgets are switched on with showBeds: true on each home below.
+const SHOW_BEDS = false;      // Network-wide Sobriety Hub occupancy widget on the homepage (never turned on). Per-house widgets: showBeds: true on a home shows its "N beds available" iframe — ON for the Anderson homes 2026-10-28 to 2026-12-22, then ALL OFF at Darrell's request ("doesn't like them after all"). bedsHouseId values are kept so they can be switched back on per home.
 const SHOW_FOUNDERS = true;   // "Our founders" BACK ON since 2026-12-19 (same day Darrell had it taken down; he called to restore it). History: on 2026-10-22, off 2026-11-03, back 2026-11-19, off and back 2026-12-19 — toggle only when he asks. Portraits live in assets/img (also in git history at 69d4519).
 
 const network = {
@@ -140,23 +140,23 @@ const homes = [
     nearby: [['AA meeting', '5 min drive'], ['NA meeting', '5 min drive'], ['Bus stop (IndyGo)', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk']],
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['hall.jpg', 'Upstairs hallway'], ['bath.jpg', 'Bathroom'], ['laundry.jpg', 'Laundry room']],
     video: 'walkthrough.mp4' },
-  { slug: 'central-house', name: 'Central House', city: 'Anderson', serves: 'Men', capacity: 11, bedsHouseId: '17221', showBeds: true,
+  { slug: 'central-house', name: 'Central House', city: 'Anderson', serves: 'Men', capacity: 11, bedsHouseId: '17221', showBeds: false,
     area: 'A quiet residential street on Anderson’s near east side, close to downtown.',
     nearby: [['AA meeting', '10 min walk'], ['NA meeting', '10 min walk'], ['Bus stop', '5 min walk'], ['Grocery store', '5 min drive'], ['Public library', '10 min walk'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['hall.jpg', 'Entry hall and staircase'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen and pantry']],
     video: 'walkthrough.mp4' },
-  { slug: 'central-house-ii', name: 'Central House II', city: 'Anderson', serves: 'Men', capacity: 9, bedsHouseId: '17253', showBeds: true,
+  { slug: 'central-house-ii', name: 'Central House II', city: 'Anderson', serves: 'Men', capacity: 9, bedsHouseId: '17253', showBeds: false,
     area: 'A quiet residential street on Anderson’s south side.',
     nearby: [['AA meeting', '10 min drive'], ['NA meeting', '5 min drive'], ['Bus stop', '10 min drive'], ['Grocery store', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '10 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['backyard.jpg', 'Back yard']],
     video: 'walkthrough.mp4' },
-  { slug: '8th-street-house', name: '8th Street House', city: 'Anderson', serves: 'Women', capacity: 9, bedsHouseId: '17255', showBeds: true,
+  { slug: '8th-street-house', name: '8th Street House', city: 'Anderson', serves: 'Women', capacity: 9, bedsHouseId: '17255', showBeds: false,
     area: 'A quiet residential street on Anderson’s near east side, close to downtown.',
     nearby: [['AA meeting', '15 min walk'], ['NA meeting', '15 min walk'], ['Bus stop', '5 min walk'], ['Grocery store', '15 min walk'], ['Public library', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['kitchen-2.jpg', 'Kitchen, sink and pantry'], ['dining.jpg', 'Dining room']],
     video: 'walkthrough.mp4' },
   // 9th Street House: purchase pending (2026-10-21). Photos + reel kept in Downloads…walkthrough-videos921-w-9th; add back here when the client confirms.
-  { slug: '7th-street-house', name: '7th Street House', city: 'Anderson', serves: 'Men', capacity: 7, bedsHouseId: '17256', showBeds: true,
+  { slug: '7th-street-house', name: '7th Street House', city: 'Anderson', serves: 'Men', capacity: 7, bedsHouseId: '17256', showBeds: false,
     area: 'A quiet residential street on Anderson’s west side, close to downtown.',
     nearby: [['AA meeting', '15 min walk'], ['NA meeting', '5 min walk'], ['Bus stop', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['living.jpg', 'Living room'], ['kitchen.jpg', 'Kitchen'], ['bath.jpg', 'Bathroom'], ['backyard.jpg', 'Back of the house and patio']],
@@ -166,7 +166,7 @@ const homes = [
   // AA at 927 W 5th St 1.6 km (F.R.O.G. Recovery 332 W 11th St 2.1 km); Needler's Fresh Market 2810 Nichol Ave 1.7 km; Anderson Public Library 2.6 km;
   // Riley Park ~0.6 km; Community Hospital 3.6 km / Ascension St. Vincent 3.9 km. Bus left off: CATS Route 5 (Jackson Park/Belmont) serves the
   // west side (timepoints 5th & Jackson, Nichol & Raible) but the nearest stop to the house could not be confirmed — ask Darrell or CATS 765-646-5747.
-  { slug: '9th-street-house', name: '9th Street House', city: 'Anderson', serves: 'Couples', capacity: 4, bedsHouseId: '17404', showBeds: true,
+  { slug: '9th-street-house', name: '9th Street House', city: 'Anderson', serves: 'Couples', capacity: 4, bedsHouseId: '17404', showBeds: false,
     area: 'A quiet residential street on Anderson’s west side, a few blocks south of West 8th Street.',
     nearby: [['AA meeting', '20 min walk'], ['NA meeting', '15 min walk'], ['Grocery store', '5 min drive'], ['Public library', '5 min drive'], ['Park', '10 min walk'], ['Hospital', '10 min drive']],
     photos: [['front.jpg', 'Front of the house'], ['kitchen.jpg', 'Kitchen'], ['living.jpg', 'Living room'], ['bath.jpg', 'Bathroom'], ['kitchen-2.jpg', 'Kitchen sink and window']],
@@ -181,7 +181,7 @@ const homes = [
   // (5th Chapter House 1408 Main St 1.66 km); NA at 415 Main St 1.09 km / CJC 123 E 10th St 1.23 km (Anderson Public Library 1.43 km);
   // Anderson Public Library 1.43 km; supermarket at 806 S Scatterfield Rd 1.63 km (OSM: Harvest Market; BBB: Kroger — name unconfirmed; Pay Less 1845 S Scatterfield 2.7 km);
   // Ascension St. Vincent Anderson 2.9 km / Community Hospital 4.0 km. Anderson University (Reardon Auditorium) is 0.46 km.
-  { slug: '6th-street-house', name: '6th Street House', city: 'Anderson', serves: 'Men', capacity: 10, bedsHouseId: '17409', showBeds: true,
+  { slug: '6th-street-house', name: '6th Street House', city: 'Anderson', serves: 'Men', capacity: 10, bedsHouseId: '17409', showBeds: false,
     area: 'A residential street on Anderson’s east side, a few blocks from Anderson University, with a city bus stop around the corner and downtown within walking distance.',
     nearby: [['AA meeting', '10 min walk'], ['NA meeting', '15 min walk'], ['Bus stop', '5 min walk'], ['Grocery store', '5 min drive'], ['Public library', '20 min walk'], ['Park', '5 min walk'], ['Hospital', '5 min drive']],
     photos: [['front.jpg', 'Front of the house']] }
